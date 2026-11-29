@@ -103,5 +103,7 @@ export async function loadContent() {
 }
 
 export function archiveText(r) {
-  return `\uFEFFZIHAN DONG · PERSONAL ARCHIVE\nFILE ${r.id} / ${r.title}\n${r.en}\n\n${(r.resumeFields ?? []).map(field => `${field.label}：${field.value}`).join("\n")}\n\n${r.abstract}\n\n内容详情\n${r.findings.map((f, i) => `${i + 1}. ${f}`).join("\n")}\n\n相关链接：${r.source}\n董梓涵的个人主页 · Based on RhineLabUI by LBEILC.\n`;
+  const links = (r.links ?? []).filter(link => link.url !== r.source).map(link => `${link.label}  ${link.url}`);
+  const references = [r.source, ...links].join("\n");
+  return `\uFEFFZIHAN DONG · PERSONAL ARCHIVE\nFILE ${r.id} / ${r.title}\n${r.en}\n\n${(r.resumeFields ?? []).map(field => `${field.label}：${field.value}`).join("\n")}\n\n${r.abstract}\n\n内容详情\n${r.findings.map((f, i) => `${i + 1}. ${f}`).join("\n")}\n\n相关链接：${references}\n董梓涵的个人主页 · Based on RhineLabUI by LBEILC.\n`;
 }

@@ -11,18 +11,12 @@ import { escapeHtml } from "../src/html.ts";
 const content = await loadContent();
 test("all personal archive downloads match the shared content, including the UTF-8 BOM", async () => {
   for (const record of content.records) {
-    assert.equal(
-      (
-        await readFile(
-          new URL(
-            `../public/archives/ZIHAN-${record.id}.txt`,
-            import.meta.url,
-          ),
-          "utf8",
-        )
-      ).replace(/\r\n/g, "\n"),
-      archiveText(record),
-    );
+    const path = new URL(`../public/archives/ZIHAN-${record.id}.txt`, import.meta.url);
+    const exported = (await readFile(path, "utf8")).replace(/\r\n/g, "\n");
+    assert.equal(exported, archiveText(record));
+    for (const link of record.links ?? []) {
+      assert.ok(exported.includes(link.url), `${record.id} export omits ${link.label}`);
+    }
   }
 });
 
